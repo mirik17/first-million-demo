@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Первый миллион</title>
 <meta name="author" content="Команда ДинастияAI · Мирослава Ракицкая">
 <style>
@@ -627,6 +627,175 @@ body:not(.ns-immersive) {
 .ns-legal a{color:#693773;text-underline-offset:.18em}
 .ns-legal-close{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .ns-legal-close p{font-size:.875rem}
+</style>
+<style id="mobile-review-layout">
+.ns-laptop-mobile { display: none; }
+
+@media (max-width: 760px) {
+  :root {
+    --mobile-gutter: .75rem;
+    --mobile-menu-height: calc(7rem + env(safe-area-inset-top, 0px));
+  }
+
+  body { -webkit-text-size-adjust: 100%; }
+  body:not(.ns-immersive) { background-attachment: scroll; }
+  :is(.main, .side, .panel, .stack, .ns-stack, .ns-card, .ns-row > *, .grid > *, .simgrid > *) { min-width: 0; }
+  .main {
+    padding: .9rem max(var(--mobile-gutter), env(safe-area-inset-right))
+      calc(2rem + env(safe-area-inset-bottom))
+      max(var(--mobile-gutter), env(safe-area-inset-left));
+  }
+  .side {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: max(.55rem, env(safe-area-inset-top)) var(--mobile-gutter) 0;
+    padding: .35rem .7rem;
+    gap: .55rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .side .logo { font-size: 1rem; }
+  .side small, .personal-nav .nav-label, .game-nav .nav-label { display: none; }
+  .personal-nav { display: block; margin: 0; }
+  .top { align-items: stretch; flex-direction: column; gap: .65rem; margin-bottom: .8rem; }
+  .top h1 { font-size: clamp(1.65rem, 7vw, 2.25rem); }
+  .ns-top-actions, .game-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    width: 100%;
+    max-width: none;
+  }
+  .ns-top-actions :is(.pill, .ns-btn), .game-nav button { margin: 0; text-align: center; }
+  :is(.btn, .ns-btn, .nav button, .tabs button, .close, .chatbar button) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  :is(.btn, .ns-btn, .nav button, .tabs button) {
+    max-width: 100%;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+  :is(.ns-form input:not([type="checkbox"]), .ns-form select, .chatbar input, #simulator input, #simulator select) {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .ns-form-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  :is(.main .grid, .main .right, .ns-grid, #simulator .simgrid) { grid-template-columns: minmax(0, 1fr); }
+  :is(#ns-laptop .stocks, #simulator .simstats, #simulator .simassets) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  #simulator .simstats strong { font-size: clamp(.95rem, 4.4vw, 1.3rem); overflow-wrap: anywhere; }
+  #simulator :is(.simasset, .simstats > div), #ns-laptop .stock { overflow-wrap: anywhere; }
+  .panel { padding: .75rem; }
+  .market-chart-controls { width: 100%; }
+  .market-chart-controls .tabs button { margin: 0; }
+  .ns-chart-tools { width: 100%; }
+  #simulator .ns-chart-tools select { flex: 1 1 0; width: auto; min-width: 0; margin: 0; }
+  #simchart svg { display: block; width: 100%; }
+  #chart { height: clamp(222px, 38dvh, 300px); }
+
+  body.ns-immersive { overflow: auto; }
+  body.ns-immersive:has(#ns-action-drawer:not([hidden])) { overflow: hidden; }
+  .ns-immersive-menu {
+    display: block;
+    padding: calc(.5rem + env(safe-area-inset-top))
+      max(var(--mobile-gutter), env(safe-area-inset-right))
+      .5rem max(var(--mobile-gutter), env(safe-area-inset-left));
+  }
+  .ns-immersive-menu b { display: none; }
+  .ns-immersive-menu div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .375rem;
+  }
+  .ns-immersive-menu .ns-btn {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 0;
+    margin: 0;
+    padding: .25rem;
+    font-size: .875rem;
+    line-height: 1.12;
+    text-align: center;
+  }
+  .ns-immersive .ns-vn-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    max-height: none;
+    height: auto;
+    padding-top: var(--mobile-menu-height);
+  }
+  .ns-immersive .ns-vn-cover-copy {
+    align-self: stretch;
+    padding: clamp(4rem, 22svh, 10rem) 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  }
+  .ns-immersive .ns-vn {
+    grid-template-rows: auto minmax(12rem, 1fr) auto;
+    min-height: 100svh;
+    height: auto;
+    padding-top: var(--mobile-menu-height);
+  }
+  .ns-immersive .ns-prologue { grid-template-rows: auto minmax(12rem, 1fr); }
+  .ns-immersive .ns-vn-heading { padding: .75rem var(--mobile-gutter) .35rem; max-width: 100%; margin: 0; }
+  .ns-immersive #ns-vn-dialogue { width: calc(100% - 1.5rem); margin: .5rem auto; }
+  .ns-immersive .ns-prologue #ns-vn-dialogue { margin-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+  .ns-immersive .ns-vn-quote { padding: .65rem .75rem; }
+  .ns-vn-quote > div { min-width: 0; overflow-wrap: anywhere; }
+  .ns-vn-controls { flex-wrap: wrap; padding-inline: .65rem; }
+  #ns-vn-frame .ns-laptop-point { display: none; }
+  .ns-vn-controls .ns-laptop-mobile { display: inline-flex; flex-basis: 100%; justify-content: center; align-items: center; }
+  .ns-immersive .ns-vn-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+    padding: 0 var(--mobile-gutter) .65rem;
+    margin: 0 0 env(safe-area-inset-bottom);
+  }
+  .ns-immersive .ns-vn-toolbar .ns-btn { padding-inline: .35rem; }
+  .ns-ending { height: auto; min-height: 100svh; padding-top: calc(var(--mobile-menu-height) + .8rem); }
+  .ns-action-drawer { top: var(--mobile-menu-height); width: 100%; padding: 0 var(--mobile-gutter) calc(1rem + env(safe-area-inset-bottom)); }
+  .ns-action-drawer > header { flex-wrap: wrap; align-items: center; }
+
+  #ns-laptop { width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .ns-laptop-header { flex-direction: column; align-items: stretch; gap: .45rem; padding: calc(.6rem + env(safe-area-inset-top)) .75rem .55rem; }
+  .ns-laptop-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+  .ns-laptop-header .ns-btn { min-height: 44px; padding: .35rem; text-align: center; }
+  #ns-laptop-close { grid-column: 1 / -1; }
+  #ns-laptop-scroll { padding-bottom: calc(8rem + env(safe-area-inset-bottom)); }
+  #ns-laptop-widgets .lion { right: max(.55rem, env(safe-area-inset-right)); bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  #ns-laptop-widgets .lion #lionbtn { width: 62px; height: 78px; margin: 0; transform: none; }
+  #ns-practice-leo .lion #lionbtn { width: 104px; height: 132px; }
+  #ns-laptop-widgets :is(.lion-tip, .leo-caption) { display: none; }
+  #leoCustomize { min-height: 44px; }
+
+  #ns-dialog, #ns-dialog:has(.ns-paper), .ns-legal, #ns-music-settings, html body .ns-welcome {
+    width: calc(100% - 1rem);
+    max-width: 35rem;
+    max-height: calc(100dvh - 1.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: auto auto calc(.45rem + env(safe-area-inset-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: .9rem;
+    border-radius: 16px;
+  }
+  .ns-welcome .ns-check { align-items: flex-start; line-height: 1.35; }
+  .ns-welcome .ns-check input { flex: 0 0 1.2rem; width: 1.2rem; height: 1.2rem; }
+  .ns-legal-links a { display: flex; align-items: center; min-height: 44px; }
+  .ns-tour-card { grid-template-columns: minmax(0, 1fr); }
+  .overlay { padding: .5rem .5rem calc(.5rem + env(safe-area-inset-bottom)); }
+  .modal { padding: .85rem; max-height: calc(100dvh - 1.5rem); border-radius: 16px; }
+  .chatlog { max-height: min(34dvh, 250px); }
+  .chatbar { flex-wrap: wrap; }
+  .chatbar input { flex-basis: 11rem; }
+  .chatbar button { flex: 1 0 auto; }
+}
 </style>
 </head>
 <body>
@@ -1425,6 +1594,7 @@ function labInit(){
   }
   return {day:1,cash:10000,h,q,cost,orders:[],log:[],selected:'AST',seq:0};
 }
+const practiceChart=$('simchart');
 function renderPracticeChart(id) {
   const closes=lab.h[id];
   const first=Math.max(0,closes.length-Number($('simrange').value));
@@ -1438,12 +1608,16 @@ function renderPracticeChart(id) {
   const high=Math.max(...bars.map(bar=>candles?bar.high:bar.close));
   const pad=Math.max(.01,(high-low)*.09);
   const min=Math.max(0,low-pad),max=high+pad;
-  const step=535/bars.length;
-  const x=i=>62+step*(i+.5);
+  const availableWidth=practiceChart.clientWidth;
+  const viewportWidth=availableWidth>0&&availableWidth<620?availableWidth:620;
+  const axis=Math.max(46,Math.min(62,chartPriceFormat.format(max).length*7+9));
+  const right=viewportWidth-(viewportWidth<620?10:23);
+  const step=(right-axis)/bars.length;
+  const x=i=>axis+step*(i+.5);
   const y=value=>16+180*(max-value)/(max-min);
   const grid=Array.from({length:5},(_,i)=>{
     const value=max-(max-min)*i/4, at=y(value);
-    return `<line x1="62" x2="597" y1="${at}" y2="${at}" stroke="#a08ca8" opacity=".32"/><text x="57" y="${at+4}" text-anchor="end">${chartPriceFormat.format(value)}</text>`;
+    return `<line x1="${axis}" x2="${right}" y1="${at}" y2="${at}" stroke="#a08ca8" opacity=".32"/><text x="${axis-5}" y="${at+4}" text-anchor="end">${chartPriceFormat.format(value)}</text>`;
   }).join('');
   const width=Math.min(18,step*.63);
   const plot=candles?bars.map((bar,i)=>{
@@ -1452,9 +1626,17 @@ function renderPracticeChart(id) {
     return `<g fill="${color}" stroke="${color}"><title>${esc(label)}</title><line x1="${x(i)}" x2="${x(i)}" y1="${y(bar.high)}" y2="${y(bar.low)}"/><rect x="${x(i)-width/2}" y="${y(Math.max(bar.open,bar.close))}" width="${width}" height="${Math.max(1,Math.abs(y(bar.open)-y(bar.close)))}"/></g>`;
   }).join(''):`<polyline points="${bars.map((bar,i)=>`${x(i)},${y(bar.close)}`).join(' ')}" fill="none" stroke="#72508b" stroke-width="2.5" stroke-linejoin="round"/>`;
   const span=bars.length===1?`День ${bars[0].day}`:`Дни ${bars[0].day} – ${bars.at(-1).day}`;
-  $('simchart').innerHTML=`<svg viewBox="0 0 620 226" role="img" aria-label="${candles?'Свечной':'Линейный'} график учебных котировок в львобусах" font-family="system-ui" font-size="11" fill="#493850">${grid}${plot}<text x="62" y="217">${span} · львобусы</text></svg>`;
+  practiceChart.innerHTML=`<svg viewBox="0 0 ${viewportWidth} 226" role="img" aria-label="${candles?'Свечной':'Линейный'} график учебных котировок в львобусах" font-family="system-ui" font-size="11" fill="#493850">${grid}${plot}<text x="${axis}" y="217">${span} · львобусы</text></svg>`;
 }
 $('sim-chart-mode').addEventListener('change',()=>renderPracticeChart(lab.selected));
+let previousPracticeWidth=0;
+const practiceChartObserver=new ResizeObserver(()=>{
+  const width=practiceChart.clientWidth;
+  if(!width||width===previousPracticeWidth)return;
+  previousPracticeWidth=width;
+  renderPracticeChart(lab.selected);
+});
+practiceChartObserver.observe(practiceChart);
 let lab=labInit();try{let x=JSON.parse(prototypeProgress.get('northstar-lab-v8'));if(x&&x.h&&x.cost)lab=x}catch(e){}
 const lp=id=>lab.h[id].at(-1), labValue=()=>labAssets.reduce((a,[id])=>a+lp(id)*lab.q[id],lab.cash);
 function labFill(id,side,n){let p=lp(id),sum=labRound(p*n);if(side==='buy'){if(sum>lab.cash)return false;lab.cash=labRound(lab.cash-sum);lab.cost[id]+=sum;lab.q[id]+=n}else{if(n>lab.q[id])return false;lab.cost[id]*=(lab.q[id]-n)/lab.q[id];lab.q[id]-=n;lab.cash=labRound(lab.cash+sum)}lab.log.unshift(`День ${lab.day} · ${side==='buy'?'Покупка':'Продажа'} ${id} × ${n} по ${labMoney(p)}`);return true}
@@ -7661,6 +7843,7 @@ function novelDialogue(scene,lines){
     <span class="ns-vn-step" aria-label="Реплика ${position+1} из ${lines.length}">${position+1} / ${lines.length}</span>
     ${action==='paper'&&!life.paperRead?button('Читать газету','paper-open'):''}
     ${sceneNote?button('Открыть описание','scene-note','',true):introduce?button('Представиться','profile','advance',true):canContinue?button('Дальше','vn-line','1',true):button('К действиям','vn-actions','',true)}
+    ${!canContinue?'<button type="button" class="ns-btn ns-laptop-mobile" data-ns="open-laptop">Открыть биржу</button>':''}
   </div>`;
 }
 function novelScene(scene){
@@ -7724,7 +7907,9 @@ function moveNovelLine(amount){
   by('ns-vn-frame').innerHTML=novelFrame(scene,lines);
   const dialogue=by('ns-vn-dialogue');
   dialogue.innerHTML=novelDialogue(scene,lines);
-  const focus=amount>0?(by('ns-vn-frame').querySelector('[data-ns="open-laptop"]')||dialogue.querySelector('.ns-primary')):dialogue.querySelector('[data-value="-1"]:not([disabled])')||dialogue.querySelector('.ns-primary');
+  const mobileLaptop=dialogue.querySelector('.ns-laptop-mobile');
+  const laptop=mobileLaptop?.getClientRects().length?mobileLaptop:by('ns-vn-frame').querySelector('[data-ns="open-laptop"]');
+  const focus=amount>0?(laptop||dialogue.querySelector('.ns-primary')):dialogue.querySelector('[data-value="-1"]:not([disabled])')||dialogue.querySelector('.ns-primary');
   focus?.focus({preventScroll:true});
   if(amount>0&&sceneNoteTitles[lines[novelPosition(scene,lines)][3]])showSceneNote();
 }
