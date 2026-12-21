@@ -825,6 +825,62 @@ body:not(.ns-immersive) {
   .chatbar button { flex: 1 0 auto; }
 }
 </style>
+<style>
+/* Mobile layout: keep navigation, game content, dialogs, and Leo inside the viewport. */
+@media (max-width: 700px) {
+  html, body { width: 100%; min-width: 0; overflow-x: clip; }
+  .side {
+    position: sticky; top: 0; right: auto; z-index: 20; width: 100%;
+    margin: 0; padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+    border-radius: 0 0 14px 14px; display: block; box-shadow: 0 5px 16px #27384c20;
+  }
+  .side .logo { display: block; margin: 0 0 5px 2px; font-size: 15px; line-height: 1.2; }
+  .nav { display: flex; gap: 6px; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; padding-bottom: 2px; }
+  .nav .nav-label { display: none; }
+  .nav button { flex: 0 0 auto; min-height: 38px; padding: 8px 11px; font-size: 12px; white-space: nowrap; }
+  .main { width: 100%; max-width: none; padding: 14px 12px calc(125px + env(safe-area-inset-bottom)); }
+  .top { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  .top h1 { font-size: clamp(22px, 6vw, 29px); }
+  .grid, .right, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .panel { min-width: 0; padding: 14px; border-radius: 17px; }
+  .scene { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .scene svg { width: min(100%, 150px); max-height: 105px; justify-self: center; }
+  .scene h2 { font-size: clamp(23px, 7vw, 30px); }
+  .chart-wrap { height: clamp(190px, 58vw, 245px); }
+  .stocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stock { min-width: 0; overflow-wrap: anywhere; }
+  .actions { grid-template-columns: minmax(0, 1fr); }
+  .actions .btn { min-height: 44px; }
+  .game-nav { width: 100%; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .game-nav .nav-label { flex: 0 0 auto; }
+  .game-nav button { flex: 0 0 auto; }
+  #simulator .simgrid { grid-template-columns: minmax(0, 1fr); }
+  #ns-laptop { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .ns-laptop-header { position: sticky; top: 0; z-index: 2; padding-top: max(10px, env(safe-area-inset-top)); }
+  #ns-laptop-scroll { padding: 12px 10px calc(150px + env(safe-area-inset-bottom)); }
+  #ns-laptop-widgets .lion { right: 7px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 8; }
+  #ns-laptop-widgets .lion button#lionbtn {
+    width: 184px; height: 222px; transform: scale(.58); transform-origin: bottom right;
+    margin-top: -72px; margin-bottom: -20px;
+  }
+  #ns-laptop-widgets .lion-tip { display: block; max-width: 145px; margin-right: 4px; font-size: 11px; }
+  .modal { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); padding: 16px; border-radius: 18px; }
+  .modal h2 { font-size: 22px; }
+  .chatlog { max-height: 48dvh; padding: 8px 1px; }
+  .bubble { max-width: 94%; overflow-wrap: anywhere; }
+  .chatbar { align-items: stretch; }
+  .chatbar input { min-height: 46px; font-size: 16px; }
+  .chatbar button { min-height: 46px; padding: 0 12px; white-space: nowrap; }
+  .ns-cover { grid-template-columns: minmax(0, 1fr) 78px; }
+}
+@media (max-width: 380px) {
+  .main { padding-left: 9px; padding-right: 9px; }
+  .panel { padding: 12px; }
+  .chatbar { flex-direction: column; }
+  .chatbar button { min-height: 44px; }
+  #ns-laptop-widgets .lion button#lionbtn { transform: scale(.52); }
+}
+</style>
 </head>
 <body>
 <dialog id="ns-welcome" class="ns-welcome" aria-labelledby="ns-welcome-title">
