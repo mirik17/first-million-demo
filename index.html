@@ -8756,9 +8756,23 @@ async function leoGeneratedAnswer(messages,story){
   const id=story?s.selected:lab.selected;
   const asset=story?byStoryAsset[id]?.name:labAssets.find(([key])=>key===id)?.[1];
   const history=story?s.hist[id]:lab.h[id];
-  const context=story
-    ? `Режим: сюжет. Бумага на графике: ${asset||'не выбрана'}. Текущая учебная цена: ${formatLvobus(history.at(-1))}. Свободные деньги: ${formatLvobus(s.cash)}. День сюжета: ${s.day}.`
-    : `Режим: практика. Бумага на графике: ${asset||'не выбрана'}. Текущая учебная цена: ${formatLvobus(history.at(-1))}. Свободные деньги: ${formatLvobus(lab.cash)}. День практики: ${lab.day}.`;
+  const context=story?(()=>{
+    const news=storyNewsFor(s.day);
+    const holdings=storyAssets.filter(item=>(s.qty[item.id]||0)>0)
+      .map(item=>`${item.ticker||item.id} (${item.name}): ${s.qty[item.id]} шт., учебная стоимость ${formatLvobus(s.qty[item.id]*s.prices[item.id])}`);
+    const marketNote=news
+      ? `Текущая игровая новость: ${news.headline}. ${news.bodySegments.map(segment=>virtualMoneyInText(segment.text)).join(' ')}`
+      : 'На этот игровой день отдельной новости нет.';
+    const choice=s.marketActions[s.day];
+    return `Режим: сюжетная игра в вымышленном рынке Лиоры. День: ${s.day}. Выбранная бумага: ${asset||'не выбрана'} (${id||'нет'}), учебная цена ${formatLvobus(history.at(-1))}. Деньги: ${formatLvobus(s.cash)}. Акции в портфеле: ${holdings.join('; ')||'пока нет'}. ${marketNote} ${choice?`Решение на сегодня уже записано: ${choice.label}.`:'Решение на сегодня ещё не записано.'}`;
+  })():(()=>{
+    const holdings=labAssets.filter(([key])=>(lab.q[key]||0)>0)
+      .map(([key,name])=>`${labTicker[key]||key} (${name}): ${lab.q[key]} шт., учебная стоимость ${formatLvobus(lab.q[key]*lp(key))}`);
+    const orders=lab.orders.map(order=>`${labTicker[order.id]||order.id}: ${order.side==='buy'?'покупка':'продажа'} ${order.n} шт. с лимитом ${formatLvobus(order.limit)}`);
+    const recent=lab.log.slice(0,3).join('; ');
+    const previous=history.length>1?((history.at(-1)/history.at(-2)-1)*100).toFixed(2)+'%':'нет предыдущей цены';
+    return `Режим: практика в вымышленной учебной симуляции. День практики: ${lab.day}. Выбранная бумага: ${asset||'не выбрана'} (${id||'нет'}), учебная цена ${formatLvobus(history.at(-1))}, изменение за последний шаг ${previous}. Капитал: ${formatLvobus(labValue())}; свободные деньги: ${formatLvobus(lab.cash)}. Портфель: ${holdings.join('; ')||'пока пуст'}. Открытые лимитные заявки: ${orders.join('; ')||'нет'}. Последние операции: ${recent||'нет'}.`;
+  })();
   const response=await fetch(endpoint,{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({context,messages:messages.slice(-8).map(message=>({role:message.who==='me'?'user':'assistant',content:message.text}))})
