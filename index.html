@@ -7421,6 +7421,7 @@ const northstarContent = {
 };
 
 </script>
+<script src="leo-ai-config.js"></script>
 <script>
 (()=>{
 const {theory,bullData,bullEffects,novelArt} = northstarContent;
@@ -8749,6 +8750,24 @@ $('research').onclick=()=>showStorySource();
 $('learn').onclick=()=>showTerm('theory-09');
 $('reset').onclick=resetStoryMarket;
 const practiceChat=[{who:'ai',text:'Привет! Я Лео. Спроси меня о графике, заявках, новостях или своём портфеле.'}];
+async function leoGeneratedAnswer(messages,story){
+  const endpoint=String(window.LEO_AI_ENDPOINT||'').trim();
+  if(!endpoint)return null;
+  const id=story?s.selected:lab.selected;
+  const asset=story?byStoryAsset[id]?.name:labAssets.find(([key])=>key===id)?.[1];
+  const history=story?s.hist[id]:lab.h[id];
+  const context=story
+    ? `Режим: сюжет. Бумага на графике: ${asset||'не выбрана'}. Текущая учебная цена: ${formatLvobus(history.at(-1))}. Свободные деньги: ${formatLvobus(s.cash)}. День сюжета: ${s.day}.`
+    : `Режим: практика. Бумага на графике: ${asset||'не выбрана'}. Текущая учебная цена: ${formatLvobus(history.at(-1))}. Свободные деньги: ${formatLvobus(lab.cash)}. День практики: ${lab.day}.`;
+  const response=await fetch(endpoint,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({context,messages:messages.slice(-8).map(message=>({role:message.who==='me'?'user':'assistant',content:message.text}))})
+  });
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||`Сервер ответил с кодом ${response.status}`);
+  if(typeof data.answer!=='string'||!data.answer.trim())throw new Error('ИИ вернул пустой ответ');
+  return data.answer.trim();
+}
 const leoExamples={
   limit_order:'При цене 110 львобусов заявка на покупку с лимитом 105 будет ждать цену 105 или ниже.',
   market_order:'Если сейчас бумага стоит 110 львобусов, рыночная покупка в практике пройдёт по текущей учебной котировке.',
@@ -8894,18 +8913,38 @@ function openLeoChat(prefill=''){
   log.scrollTop=log.scrollHeight;
   input.value=prefill;
   input.focus();
-  form.onsubmit=event=>{
+  form.onsubmit=async event=>{
     event.preventDefault();
     const text=input.value.trim();
     if(!text)return;
     const previousQuestion=messages.findLast(message=>message.who==='me')?.text;
-    const exchange=[{who:'me',text},{who:'ai',text:leoLocalAnswer(text,story,previousQuestion)}];
-    messages.push(...exchange);
+    messages.push({who:'me',text});
+    appendMessage({who:'me',text});
+    const pending=document.createElement('div');
+    pending.className='bubble';
+    pending.setAttribute('aria-live','polite');
+    pending.textContent='Лео формулирует ответ…';
+    log.append(pending);
+    input.value='';input.disabled=true;
+    const submit=form.querySelector('button[type="submit"]');
+    if(submit)submit.disabled=true;
+    log.scrollTop=log.scrollHeight;
+    let answer='';
+    try{
+      answer=await leoGeneratedAnswer(messages,story);
+      if(!answer)answer=leoLocalAnswer(text,story,previousQuestion);
+    }catch(error){
+      answer='Не удалось подключиться к ИИ Лео. Проверь URL и публикацию Cloudflare Worker. Если ошибка повторится, посмотри настройки Workers AI binding «AI».';
+      console.error('Leo AI request failed:',error);
+    }
+    const reply={who:'ai',text:answer};
+    messages.push(reply);
     if(messages.length>100)messages.splice(0,messages.length-100);
-    exchange.forEach(appendMessage);
+    pending.textContent=answer;
     while(log.children.length>100)log.firstElementChild.remove();
     if(story)save();
-    input.value='';
+    input.disabled=false;
+    if(submit)submit.disabled=false;
     log.scrollTop=log.scrollHeight;
     input.focus();
   };
